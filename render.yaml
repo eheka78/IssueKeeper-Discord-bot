@@ -1,0 +1,13 @@
+services:
+  - type: worker
+    name: issuekeeper
+    runtime: node
+    buildCommand: npm install && rm -rf node_modules/@discordjs/builders/node_modules/discord-api-types && npm run build
+    startCommand: npm start
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
